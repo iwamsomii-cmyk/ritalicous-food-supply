@@ -16,6 +16,16 @@ This is the first production-oriented Flutter foundation for the Ritalicous Food
 - Every revenue and profit view shows the product name: dashboard table "Mapato na Faida kwa Kila Bidhaa", pie "Revenue kwa Bidhaa", the PDF table and saved records. "Mgao wa faida" is Net Profit split by each product's revenue share (expenses are not recorded per product).
 - Old records: products that have no inventory count keep the quantity they were saved with. Database version is now 4 (adds `sales.sale_unit`); existing data upgrades automatically.
 
+## v1.1 - units, no password, auto-update, window buttons
+
+- **Units (ml, l, g, kg, pcs, pack)**: Sales Log is now a price list. For each product the user types the *pack size with its unit* (`250ml`, `1kg`, `500g`) and the price of that pack. The app understands the units (250ml = 0.25 l, 1kg = 1000 g).
+- **Other sizes are calculated automatically**: tick Nusu / Robo / Mara 2 or type sizes like `125ml, 62.5ml`; the app prices them proportionally and marks them *Imehesabiwa* (calculated) next to the *Asili* (original) prices. If an original price changes, the calculated ones update by themselves.
+- **Inventory Log** is counted in a unit chosen per product (`kg`, `g`, `l`, `ml`, `pcs`, `pack`, or a bottle size such as `250ml`). Sold = opening - closing is converted to ml/g, so money is always right even when prices are per 250ml and stock is per litre. If stock and prices use different kinds of units (kg vs ml) the app shows a warning instead of a wrong number.
+- **No password / PIN**: the app opens straight to the dashboard (any PIN from older versions is removed).
+- **Auto-update**: checked when the app opens and every 20 minutes; downloaded and installed by itself, no confirmation (Windows). Android needs the one-time system permission "install unknown apps" (see BUILD notes).
+- **Minimize and Close buttons** at the top right of the app bar (Windows and Android).
+- Database version is now 5 (adds `sales.pack_amount`, `sales.pack_unit`, `sales.price_basis`, `inventory.stock_unit`); existing data upgrades automatically.
+
 ## Offline design
 
 - SQLite stores all business data locally.
